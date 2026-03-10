@@ -4,15 +4,15 @@ A production-ready event booking platform built with FastAPI, PostgreSQL, and Do
 
 ## Features
 
-- ✅ **User Authentication**: JWT-based authentication with role-based access (User/Organizer)
-- ✅ **Event Management**: Create and browse events with venue, date, and ticket information
-- ✅ **Ticket Booking**: Book tickets with real-time availability checking
-- ✅ **Concurrency Control**: Database-level row locking prevents overbooking
-- ✅ **RESTful API**: Clean, well-documented API endpoints
-- ✅ **Database Migrations**: Alembic for schema versioning
-- ✅ **Comprehensive Tests**: Unit tests + concurrency stress tests
-- ✅ **Load Testing**: Locust-based performance testing
-- ✅ **Docker Support**: Full containerization with docker-compose
+- **User Authentication**: JWT-based authentication with role-based access (User/Organizer)
+- **Event Management**: Create and browse events with venue, date, and ticket information
+- **Ticket Booking**: Book tickets with real-time availability checking
+- **Concurrency Control**: Database-level row locking prevents overbooking
+- **RESTful API**: Clean, well-documented API endpoints
+- **Database Migrations**: Alembic for schema versioning
+- **Comprehensive Tests**: Unit tests + concurrency stress tests
+- **Load Testing**: Locust-based performance testing
+- **Docker Support**: Full containerization with docker-compose
 
 ## Tech Stack
 
@@ -393,7 +393,7 @@ alembic upgrade head
 | `ALGORITHM` | JWT algorithm | `HS256` |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | Token expiration time | `30` |
 
-**⚠️ Security Warning**: Always change `SECRET_KEY` in production!
+**Security Warning**: Always change `SECRET_KEY` in production!
 
 ## Production Deployment
 
@@ -535,4 +535,4 @@ For issues or questions:
 
 ---
 
-**Built with ❤️ using FastAPI and PostgreSQL**
+**Built with FastAPI and PostgreSQL**

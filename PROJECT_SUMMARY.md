@@ -1,22 +1,22 @@
-# 🎉 Event Booking Platform - Project Summary
+# Event Booking Platform - Project Summary
 
-## ✅ Project Complete!
+## Project Complete!
 
 A production-ready event booking platform has been successfully created with all requested features.
 
-## 📊 What Was Built
+## What Was Built
 
 ### Core Features Implemented
-✅ **User Authentication** - JWT-based with bcrypt password hashing  
-✅ **Role-Based Access** - Users and Organizers with different permissions  
-✅ **Event Management** - Create, list, and view events with full details  
-✅ **Ticket Booking** - Real-time booking with quantity support  
-✅ **Concurrency Control** - Database row-level locking prevents double-booking  
-✅ **RESTful API** - Clean, documented endpoints  
-✅ **Database Migrations** - Alembic for version control  
-✅ **Comprehensive Testing** - Unit, integration, and concurrency tests  
-✅ **Load Testing** - Both Locust and Python async implementations  
-✅ **Docker Deployment** - Full containerization with docker-compose  
+**User Authentication** - JWT-based with bcrypt password hashing  
+**Role-Based Access** - Users and Organizers with different permissions  
+**Event Management** - Create, list, and view events with full details  
+**Ticket Booking** - Real-time booking with quantity support  
+**Concurrency Control** - Database row-level locking prevents double-booking  
+**RESTful API** - Clean, documented endpoints  
+**Database Migrations** - Alembic for version control  
+**Comprehensive Testing** - Unit, integration, and concurrency tests  
+**Load Testing** - Both Locust and Python async implementations  
+**Docker Deployment** - Full containerization with docker-compose  
 
 ### Technical Stack
 - **Backend**: FastAPI (Python 3.11)
@@ -276,16 +276,16 @@ docker compose exec api alembic upgrade head
 docker compose exec api alembic revision --autogenerate -m "description"
 ```
 
-## 🛡️ Security Features
+## Security Features
 
-✅ Password hashing with bcrypt  
-✅ JWT token authentication  
-✅ Role-based authorization  
-✅ SQL injection prevention (SQLAlchemy ORM)  
-✅ Input validation (Pydantic)  
-✅ CORS middleware configured  
+- Password hashing with bcrypt  
+- JWT token authentication  
+- Role-based authorization  
+- SQL injection prevention (SQLAlchemy ORM)  
+- Input validation (Pydantic)  
+- CORS middleware configured  
 
-## 📈 Performance
+## Performance
 
 - **Average response time**: <50ms for reads
 - **Booking operations**: <200ms with locking

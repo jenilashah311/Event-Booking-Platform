@@ -2,51 +2,51 @@
 
 # Event Booking Platform - Setup Script
 
-echo "🚀 Event Booking Platform - Quick Setup"
-echo "========================================"
+echo "Event Booking Platform - Quick Setup"
+echo "======================================"
 
 # Check if Docker is installed
 if ! command -v docker &> /dev/null; then
-    echo "❌ Docker is not installed. Please install Docker first."
+    echo "ERROR: Docker is not installed. Please install Docker first."
     exit 1
 fi
 
 if ! command -v docker-compose &> /dev/null && ! docker compose version &> /dev/null; then
-    echo "❌ Docker Compose is not installed. Please install Docker Compose first."
+    echo "ERROR: Docker Compose is not installed. Please install Docker Compose first."
     exit 1
 fi
 
 # Create .env file if it doesn't exist
 if [ ! -f backend/.env ]; then
-    echo "📝 Creating .env file..."
+    echo "Creating .env file..."
     cp backend/.env.example backend/.env
-    echo "✅ Created backend/.env"
+    echo "Created backend/.env"
 else
-    echo "✅ backend/.env already exists"
+    echo "backend/.env already exists"
 fi
 
 # Build and start containers
 echo ""
-echo "🏗️  Building Docker containers..."
+echo "Building Docker containers..."
 docker compose build
 
 echo ""
-echo "🚀 Starting services..."
+echo "Starting services..."
 docker compose up -d
 
 echo ""
-echo "⏳ Waiting for database to be ready..."
+echo "Waiting for database to be ready..."
 sleep 5
 
 # Check if services are running
 if docker compose ps | grep -q "Up"; then
-    echo "✅ Services are running!"
+    echo "Services are running!"
     echo ""
-    echo "📍 API is available at: http://localhost:8000"
-    echo "📍 API Documentation: http://localhost:8000/docs"
-    echo "📍 Database: localhost:5432"
+    echo "API is available at: http://localhost:8000"
+    echo "API Documentation: http://localhost:8000/docs"
+    echo "Database: localhost:5432"
     echo ""
-    echo "🧪 To run tests:"
+    echo "To run tests:"
     echo "   docker compose exec api pytest app/tests/ -v"
     echo ""
     echo "📊 To run load tests:"
