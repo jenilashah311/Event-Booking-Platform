@@ -70,6 +70,23 @@ def list_events(
 @router.get("/{event_id}", response_model=EventResponse)
 def get_event(event_id: int, db: Session = Depends(get_db)):
     """Get event details"""
+    from app.redis import redis_client
+    cache_key = f"event:{event_id}:details"
+    
+    try:
+        cached_event = redis_client.get(cache_key)
+        if cached_event:
+            event_resp = EventResponse.model_validate_json(cached_event)
+            # Fetch live remaining tickets from the reservation key
+            live_tickets = redis_client.get(f"event:{event_id}:tickets")
+            if live_tickets is not None:
+                remaining = int(live_tickets)
+                event_resp.remaining_tickets = remaining
+                event_resp.tickets_sold = event_resp.total_tickets - remaining
+            return event_resp
+    except Exception:
+        pass
+
     event = db.query(Event).filter(Event.id == event_id).first()
     if not event:
         raise HTTPException(
@@ -77,7 +94,7 @@ def get_event(event_id: int, db: Session = Depends(get_db)):
             detail="Event not found"
         )
     
-    return EventResponse.model_construct(
+    response_data = EventResponse.model_construct(
         id=event.id,
         title=event.title,
         description=event.description,
@@ -89,3 +106,12 @@ def get_event(event_id: int, db: Session = Depends(get_db)):
         created_at=event.created_at,
         remaining_tickets=event.total_tickets - event.tickets_sold
     )
+
+    try:
+        # Cache the details for 60 seconds
+        redis_client.setex(cache_key, 60, response_data.model_dump_json())
+    except Exception:
+        pass
+    
+    return response_data
+

@@ -30,9 +30,6 @@ def book_event(
         quantity=booking_data.quantity
     )
     
-    # Refresh to get the event relationship
-    db.refresh(booking)
-    
     # Build response with event details
     from app.schemas import EventResponse
     response = BookingResponse.model_construct(

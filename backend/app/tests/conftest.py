@@ -14,8 +14,8 @@ SQLALCHEMY_TEST_DATABASE_URL = f"postgresql://postgres:postgres@{DB_HOST}:5432/e
 engine = create_engine(
     SQLALCHEMY_TEST_DATABASE_URL,
     pool_pre_ping=True,
-    pool_size=5,
-    max_overflow=10
+    pool_size=30,
+    max_overflow=30
 )
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -26,6 +26,13 @@ Base.metadata.create_all(bind=engine)
 @pytest.fixture(scope="function")
 def db_session():
     """Create a fresh database session for each test"""
+    # Flush Redis before test
+    from app.redis import redis_client
+    try:
+        redis_client.flushdb()
+    except Exception:
+        pass
+
     session = TestingSessionLocal()
     
     try:
@@ -37,6 +44,12 @@ def db_session():
             session.execute(table.delete())
         session.commit()
         session.close()
+        
+        # Flush Redis after test
+        try:
+            redis_client.flushdb()
+        except Exception:
+            pass
 
 
 @pytest.fixture(scope="function")
@@ -52,6 +65,9 @@ def client(db_session):
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+
+
 
 
 @pytest.fixture
